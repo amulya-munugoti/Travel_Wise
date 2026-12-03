@@ -99,6 +99,7 @@ Travel_Wise/
 
 ---
 
+
 ## Runtime architecture
 
 TravelWise has no JavaScript backend. React/Vite provides the browser
@@ -243,5 +244,3 @@ For immediate testing, you can register a new account or click the **"Fill Demo 
 
 
 ALL RIGHTS RESERVED By AMULYA MUNNUGOTI
-
-
