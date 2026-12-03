@@ -10,9 +10,10 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isAuthPage = location.pathname === '/login' || location.pathname === '/register';
+  const homePath = isAuthenticated ? '/' : '/welcome';
 
   const links = [
-    { label: 'Home', to: '/' },
+    { label: 'Home', to: homePath },
     ...(isAuthenticated
       ? [
           { label: 'Explore places', to: '/places', icon: MapPin },
@@ -38,7 +39,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#dedbce] bg-[#f8f5ed]/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" onClick={closeMenus} className="flex items-center gap-2.5">
+        <Link to={homePath} onClick={closeMenus} className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#4842db] text-white shadow-sm shadow-[#4842db]/20">
             <Compass className="h-[18px] w-[18px]" />
           </span>

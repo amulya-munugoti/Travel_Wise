@@ -11,8 +11,8 @@ export default function AuthLayout({ children, mode = 'login' }) {
         <div className="auth-sun absolute -right-24 -top-40 h-[520px] w-[520px] rounded-full bg-[#6660ff]" />
         <div className="auth-lines absolute inset-0 opacity-30" />
         <header className="relative z-20 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-7 lg:px-12">
-          <Link to="/" className="flex items-center gap-2.5 text-white"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#dcf264] text-[#25257f]"><Compass className="h-[18px] w-[18px]" /></span><span className="text-sm font-extrabold tracking-[.02em]">TravelWise</span></Link>
-          <Link to="/" className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[.16em] text-white/75 transition hover:text-[#e2f671]">Back to explore <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+          <Link to="/welcome" className="flex items-center gap-2.5 text-white"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#dcf264] text-[#25257f]"><Compass className="h-[18px] w-[18px]" /></span><span className="text-sm font-extrabold tracking-[.02em]">TravelWise</span></Link>
+          <Link to="/welcome" className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[.16em] text-white/75 transition hover:text-[#e2f671]">Back to explore <ArrowUpRight className="h-3.5 w-3.5" /></Link>
         </header>
 
         <div className="auth-cover relative mx-4 h-[230px] overflow-hidden rounded-[1.4rem] sm:mx-8 sm:h-[290px] lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:mx-0 lg:h-auto lg:w-[68%] lg:rounded-none">

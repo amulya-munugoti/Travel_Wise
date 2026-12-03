@@ -14,6 +14,18 @@ import RecommendedPlaces from './pages/RecommendedPlaces';
 import ItineraryView from './pages/ItineraryView';
 import SavedTrips from './pages/SavedTrips';
 import Profile from './pages/Profile';
+import LoadingSpinner from './components/common/LoadingSpinner';
+import { useAuth } from './context/AuthContext';
+
+function EntryPage() {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <LoadingSpinner text="Getting your trip plans ready..." />;
+  }
+
+  return isAuthenticated ? <Home /> : <Navigate to="/login" replace />;
+}
 
 function App() {
   return (
@@ -23,7 +35,8 @@ function App() {
           <Navbar />
           <main className="flex-1">
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<EntryPage />} />
+              <Route path="/welcome" element={<Home />} />
               <Route
                 path="/places"
                 element={
