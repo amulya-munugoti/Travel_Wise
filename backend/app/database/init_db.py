@@ -1,7 +1,6 @@
 import logging
 from sqlalchemy.orm import Session
-from sqlalchemy import inspect, text
-from app.database.session import engine, Base, SessionLocal
+from app.database.session import SessionLocal
 from app.models.place import Place
 from app.models.user import User
 from app.core.security import get_password_hash
@@ -11,14 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 def init_db():
-    # Create all database tables
-    Base.metadata.create_all(bind=engine)
-    inspector = inspect(engine)
-    columns = {column["name"] for column in inspector.get_columns("trips")}
-    if "selected_place_ids" not in columns:
-        with engine.begin() as connection:
-            connection.execute(text("ALTER TABLE trips ADD COLUMN selected_place_ids TEXT DEFAULT ''"))
-    
+    """Seed reference data; schema changes are managed by Alembic migrations."""
     db: Session = SessionLocal()
     try:
         # Keep the bundled curated catalogue in sync on startup so existing

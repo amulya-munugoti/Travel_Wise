@@ -128,6 +128,7 @@ npm run install:all
 # 2. Run both backend & frontend concurrently
 npm run dev
 ```
+The backend runs `alembic upgrade head` before starting FastAPI.
 
 ---
 
@@ -145,6 +146,9 @@ venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Apply database migrations (safe for existing databases at the current schema)
+alembic upgrade head
 
 # Run FastAPI server
 python -m uvicorn app.main:app --reload --port 8000
